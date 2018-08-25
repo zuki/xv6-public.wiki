@@ -16,13 +16,13 @@
 
   32ビットgccではコンパイル例通りで問題なかった。
 
-  ```bash
+```bash
 $ cd newlib-xv6
 $ ./configure --target=i386-elf-xv6 \
 CC_FOR_TARGET=i386-jos-elf-gcc AS_FOR_TARGET=i386-jos-elf-as LD_FOR_TARGET=i386-jos-elf-ld \
 AR_FOR_TARGET=i386-jos-elf-ar RANLIB_FOR_TARGET=i386-jos-elf-ranlib
 $ sudo make install
-  ```
+```
 
 ### xv6のMakefileの編集
 
