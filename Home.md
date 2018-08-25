@@ -1,1 +1,14 @@
-Welcome to the xv6-public wiki!
+## ブランチ
+
+1. ja
+
+プログラムのコメントを翻訳したもの。
+
+2. homework
+
+宿題のうち、直接xv6を変更する課題を適用したもの。
+
+3. extend
+
+ユーザプログラムに newlib を使うようにしたもの。
+
