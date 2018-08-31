@@ -49,7 +49,7 @@ xv6の1ファイルの上限は71,680バイトに制限されている。newlib�
 
 newlibをスタティックリンクしたファイルは、execの読み込みに時間がかかるせいか、やはり遅かった。そのため、xv6のULIBで対応できるxv6基本コマンドはnewlibを使わない元の状態に戻した。
 
-これを実現するために、ULIBを使うプログラムとnewlibを使うプログラムをMakefile内で分けて定義した。また、定義の分割方法がわかったので、ユーザプログラムの生成規則を少し変更した。
+これを実現するために、ULIBを使うプログラムとnewlibを使うプログラムをMakefile内で分けて定義した。
 
 ```bash
 # user library made from *.c
@@ -66,55 +66,38 @@ UCLIB = $(filter-out usys.o,$(ULIB))
 
 # user objects using user library
 UPROGS=\
-	init.o\
-	sh.o\
-	ls.o\
+	_init.o\
+	_sh.o\
+	_ls.o\
 
 # user objects using newlib library
 LPROGS =\
-  prog1.o\
+  _prog1.o\
 
+UPROGS_OBJS = $(subst _,,$(UPROGS))
 UPROGS_NAMES = $(basename $(UPROGS))
-LPROGS_NAMES = $(basename $(LPROGS))
-OBJS_FROMC = $(KCOBJS) $(UCLIB) $(UPROGS)
 
-$(UPROGS_NAMES): %: %.o $(ULIB)
+LPROGS_OBJS = $(subst _,,$(LPROGS))
+LPROGS_NAMES = $(basename $(LPROGS))
+
+OBJS_FROMC = $(KCOBJS) $(UCLIB) $(UPROGS_OBJS)
+
+$(UPROGS_NAMES): _%: %.o $(ULIB)
 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $^
 
-$(LPROGS_NAMES): %: %.o
+$(LPROGS_NAMES): _%: %.o
 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $< -L. ulib.o -L$(NEWLIB_LIB) -lc -lm -lnosys
 
 $(KSOBJS) usys.o uthread_switch.o: %.o: %.S
 	$(CC) -c $(CFLAGS) $< -o $@
 
-$(UPROGS_NAMES): %.o: %.c
+$(OBJS_FROMC) uthread.o forktest.o: %.o: %.c
 	$(CC) -c $(CFLAGS) $< -o $@
 
 $(LPROGS_OBJS): %.o: %.c
 	$(CC) -c $(CFLAGS) $(USER_CFLAGS) -I$(NEWLIB_INCLUDE) $< -o $@
 ```
 
-`mkfs.c`も変更。ユーザプログラムの先頭の下線を除去したため。
-
-```diff
-diff --git a/mkfs.c b/mkfs.c
-index bd4f598..1cd0975 100644
---- a/mkfs.c
-+++ b/mkfs.c
-@@ -140,9 +140,11 @@ main(int argc, char *argv[])
-     // The binaries are named _rm, _cat, etc. to keep the
-     // build operating system from trying to execute them
-     // in place of system binaries like rm and cat.
-+    /*
-     if(argv[i][0] == '_')
-       ++argv[i];
--
-+    */
-+
-     inum = ialloc(T_FILE);
-
-     bzero(&de, sizeof(de));
-```
 
 [newlib使用時](newlib.png)
 
