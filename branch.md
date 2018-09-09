@@ -8,7 +8,7 @@
 
 宿題のうち、直接xv6を変更する課題を適用したもの。
 
-### [extend](https://github.com/zuki/xv6-public/tree/extend)
+### [newlib](https://github.com/zuki/xv6-public/tree/newlib)
 
 ユーザプログラムに newlib を使うようにしたもの。
 
