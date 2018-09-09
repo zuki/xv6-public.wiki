@@ -11,3 +11,8 @@
 ### [extend](https://github.com/zuki/xv6-public/tree/extend)
 
 ユーザプログラムに newlib を使うようにしたもの。
+
+### [libc](https://github.com/zuki/xv6-public/tree/libc)
+
+ユーザプログラムに https://github.com/nyuichi/xv6 の libc を使うようにしたもの。
+

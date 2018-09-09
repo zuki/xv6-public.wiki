@@ -85,8 +85,8 @@ OBJS_FROMC = $(KCOBJS) $(UCLIB) $(UPROGS_OBJS)
 $(UPROGS_NAMES): _%: %.o $(ULIB)
 	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $^
 
-$(LPROGS_NAMES): _%: %.o
-	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $< -L. ulib.o -L$(NEWLIB_LIB) -lc -lm -lnosys
+$(LPROGS_NAMES): _%: %.o usys.o
+	$(LD) $(LDFLAGS) -N -e main -Ttext 0 -o $@ $< -L$(NEWLIB_LIB) -lc -lm -lnosys
 
 $(KSOBJS) usys.o uthread_switch.o: %.o: %.S
 	$(CC) -c $(CFLAGS) $< -o $@
